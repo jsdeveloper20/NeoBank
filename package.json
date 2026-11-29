@@ -1,0 +1,22 @@
+{
+  "name": "electron-tailwind-app",
+  "version": "1.0.0",
+  "main": "src/main/main.js",
+  "scripts": {
+    "build:css": "tailwindcss -i src/renderer/input.css -o src/renderer/styles.css --minify",
+    "watch:css": "tailwindcss -i src/renderer/input.css -o src/renderer/styles.css --watch",
+    "start": "npm run build:css && electron .",
+    "dev": "npm run build:css && NODE_ENV=development electron ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "Стартовое приложение Electron + Tailwind CSS",
+  "devDependencies": {
+    "electron": "^41.7.1"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+/* Кастомная тема Tailwind v4 */
+@theme {
+  --color-brand: #6366f1;
+}
