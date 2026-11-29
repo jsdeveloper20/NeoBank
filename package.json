@@ -1,5 +1,5 @@
 {
-  "name": "electron-tailwind-app",
+  "name": "neo-bank",
   "version": "1.0.0",
   "main": "src/main/main.js",
   "scripts": {
@@ -8,10 +8,9 @@
     "start": "npm run build:css && electron .",
     "dev": "npm run build:css && NODE_ENV=development electron ."
   },
-  "keywords": [],
+  "description": "Neo Bank — демо банковское приложение (Electron + Tailwind CSS) с переводами фиатных валют и криптовалют",
   "author": "",
-  "license": "ISC",
-  "description": "Стартовое приложение Electron + Tailwind CSS",
+  "license": "MIT",
   "devDependencies": {
     "electron": "^41.7.1"
   },
