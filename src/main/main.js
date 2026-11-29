@@ -43,8 +43,8 @@ const isCrypto = (c) => CRYPTO.includes(c);
 // Цена 1 единицы валюты в USD
 function usdPrice(data, cur) {
   if (isCrypto(cur)) return data.rates.crypto[cur] ?? null;
-  if (data.rates.fiat[cur] != null) return 1 / data.rates.fiat[cur]; // fiat: курс задан как USD-цена единицы
-  return null;
+  const perUsd = data.rates.fiat[cur]; // сколько единиц валюты в 1 USD
+  return perUsd ? 1 / perUsd : null;
 }
 
 function fmt(n, digits) {
@@ -121,7 +121,7 @@ ipcMain.handle('bank:sendTransfer', (e, payload) => {
 
   pushTx(data, {
     type: 'out', status: 'processing',
-    title: `Перевод: ${contact.name}`,
+    title: `Перевод: ${contact.name} (${cur})`,
     cur, amount: fmt(amount, 8), fee, note: note || '',
     meta: isCrypto(cur) ? 'on-chain' : 'SWIFT/карта',
   });

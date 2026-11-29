@@ -15,10 +15,11 @@ const seed = () => ({
     { id: 'eth', currency: 'ETH', label: 'Ethereum', balance: 1.35, flag: 'Ξ' },
     { id: 'usdt', currency: 'USDT', label: 'Tether', balance: 980.5, flag: '💵' },
   ],
-  // Демо-курсы (в реальном приложении — обновление через API CoinGecko / ЦБ)
+  // Демо-курсы (в реальном приложении — обновление через API CoinGecko / ЦБ):
+  // fiat — цена 1 USD в данной валюте; crypto — цена 1 монеты в USD
   rates: {
-    fiat: { USD: 1, EUR: 1.08, RUB: 0.011 }, // курс к USD
-    crypto: { BTC: 97250, ETH: 3410, USDT: 1 }, // цена в USD
+    fiat: { USD: 1, EUR: 0.925, RUB: 78.5 },
+    crypto: { BTC: 97250, ETH: 3410, USDT: 1 },
   },
   contacts: [
     { id: 'c1', name: 'Мария Иванова', card: '•••• 8812', bank: 'Neo Bank' },
@@ -27,12 +28,12 @@ const seed = () => ({
   ],
   transactions: [
     {
-      id: 't-seed-1', ts: Date.now() - 86400000 * 2, type: 'in',
-      from: 'Мария Иванова', to: 'Мой счёт', cur: 'USD', amount: 250, fee: 0, note: 'Возврат долга',
+      id: 't-seed-1', ts: Date.now() - 86400000 * 2, type: 'in', status: 'done',
+      title: 'Входящий перевод: Мария Иванова', cur: 'USD', amount: 250, fee: 0, note: 'Возврат долга',
     },
     {
-      id: 't-seed-2', ts: Date.now() - 86400000 * 5, type: 'out',
-      from: 'Дмитрий Петров', to: 'Мой счёт', cur: 'RUB', amount: 5000, fee: 15, note: 'Оплата обеда',
+      id: 't-seed-2', ts: Date.now() - 86400000 * 5, type: 'out', status: 'done',
+      title: 'Исходящий перевод: Дмитрий Петров', cur: 'RUB', amount: 5000, fee: 15, note: 'Оплата обеда', meta: 'карта',
     },
   ],
 });
